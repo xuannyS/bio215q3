@@ -13,7 +13,7 @@ C for coil.
 
 ``` r
 install.packages("remotes")
-remotes::install_github("file.edit(path.expand("xuannyS/bio215q3")
+remotes::install_github("xuannyS/bio215q3")
 ```
 
 ## Example
