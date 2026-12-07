@@ -1,0 +1,16 @@
+Package: bio215q3
+Title: Protein Secondary Structure Prediction
+Version: 0.1.0
+Authors@R: c(
+    person("Jinxuan", "Zhang", email = "Jinxuan.Zhang23@student.xjtlu.edu.cn",
+           role = c("aut", "cre")),
+    person("Minghao", "Pang", role = "ctb"),
+    person("Yanbo", "Wang", role = "ctb")
+    )
+Description: Predicts protein secondary structure from residue windows.
+License: MIT + file LICENSE
+Imports: 
+    randomForest
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
