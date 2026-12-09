@@ -38,9 +38,33 @@ predict_secondary_structure(rbind(x, y))
 `make_window_features()` converts each protein chain into a data frame
 with 11 window features. `predict_secondary_structure()` returns a
 character vector in the same order as the input rows. The example
-returns one label for the first call and ten labels for the second.
+returns one label for the first call and ten labels for the second. \###
+Example with all three classes
 
-## Model details
+This example shows the predicted class and the forest vote proportions
+for three residues.
+
+``` r
+windows <- make_window_features("ACDEFGHIKLMNPQRSTVWY")
+positions <- c(1, 5, 18)
+selected <- windows[positions, , drop = FALSE]
+
+data.frame(
+  position = positions,
+  predicted = predict_secondary_structure(selected),
+  predict_secondary_structure_votes(selected),
+  row.names = NULL
+)
+```
+
+    ##   position predicted    H    E    C
+    ## 1        1         C 0.16 0.11 0.73
+    ## 2        5         H 0.44 0.17 0.39
+    ## 3       18         E 0.24 0.38 0.38
+
+At position 18, E and C both receive 0.38 of the votes. The package
+returns E because E comes before C in the tie-breaking order. \## Model
+details
 
 | Item | Details |
 |----|----|
