@@ -2,3 +2,4 @@
 
 export(make_window_features)
 export(predict_secondary_structure)
+export(predict_secondary_structure_votes)

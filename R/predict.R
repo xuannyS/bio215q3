@@ -28,3 +28,15 @@ make_window_features <- function(sequence) {
 predict_secondary_structure <- function(newdata) {
   unname(predict_windows(newdata, load_model())$predicted)
 }
+#' Predict secondary structure vote proportions
+#' @inheritParams predict_secondary_structure
+#' @return A data frame with numeric columns H, E, and C in that order.
+#'   Each row contains uncalibrated vote proportions that sum to one.
+#' @export
+#' @examples
+#' x <- make_window_features("ACDEFG")
+#' predict_secondary_structure_votes(x)
+predict_secondary_structure_votes <- function(newdata) {
+  votes <- predict_windows(newdata, load_model())
+  votes[c("H", "E", "C")]
+}

@@ -40,6 +40,17 @@ with 11 window features. `predict_secondary_structure()` returns a
 character vector in the same order as the input rows. The example
 returns one label for the first call and ten labels for the second.
 
+## Model details
+
+| Item | Details |
+|----|----|
+| Model version | Phase 2.4 frozen random forest with 100 trees and `mtry = 3` |
+| Training data | August 2022 PISCES PC25 / 2.5 Å subset, Scenario B |
+| Feature order | `AA_-5`, `AA_-4`, `AA_-3`, `AA_-2`, `AA_-1`, `AA_0`, `AA_+1`, `AA_+2`, `AA_+3`, `AA_+4`, `AA_+5` |
+| Class order | `H`, `E`, `C`. If classes tie for the highest vote, the model selects the first tied class in this order. |
+| Model file | `inst/extdata/final_model.rds` (25,657,079 bytes) |
+| SHA-256 | `fc98d74649d7f6e709e2daa2b4913be3ce4321daf6e554d0cbd061c425abad00` |
+
 ## Model performance
 
 | Held-out metric                  |  Value |
